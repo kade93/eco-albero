@@ -255,15 +255,9 @@ const ZoomableImage = ({ src, alt }) => {
 };
 
 const NaverMap = ({ center, address, label }) => {
-    const clientId = import.meta.env.VITE_NAVER_MAP_CLIENT_ID;
-    const clientSecret = import.meta.env.VITE_NAVER_MAP_CLIENT_SECRET;
-
-    const level = 15;
-    const width = 800;
-    const height = 600;
-
-    const markerParams = encodeURIComponent(`type:d|size:mid|pos:${center.replace(',', ' ')}|color:green`);
-    const staticMapUrl = `https://maps.apigw.ntruss.com/map-static/v2/raster?w=${width}&h=${height}&center=${center}&level=${level}&X-NCP-APIGW-API-KEY-ID=${clientId}&X-NCP-APIGW-API-KEY=${clientSecret}&markers=${markerParams}`;
+    // 정적 지도 그림은 public/naver-static-map.jpg에 미리 받아 둠(center 127.5255,36.5638, level 15).
+    // 네이버 비밀 키를 브라우저 번들에 싣지 않기 위함.
+    const staticMapUrl = '/naver-static-map.jpg';
 
     const searchUrl = `https://map.naver.com/p/search/${encodeURIComponent(address)}`;
 
@@ -278,10 +272,6 @@ const NaverMap = ({ center, address, label }) => {
                 src={staticMapUrl}
                 alt={`${label} 네이버 지도`}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                onError={(e) => {
-                    console.error("Static map load failed even with Server Secret key.");
-                    e.target.src = `https://via.placeholder.com/800x600?text=API+Key+or+Domain+Error`;
-                }}
             />
         </a>
     );
